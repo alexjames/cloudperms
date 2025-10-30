@@ -1,5 +1,6 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Search, Shield, AlertCircle, CheckCircle2, Info } from 'lucide-react';
+import { Routes, Route, useParams, useNavigate } from 'react-router-dom';
 import './App.css';
 
 // Sample GCP permissions and roles data
@@ -146,17 +147,39 @@ const gcpData = {
   ]
 };
 
-export default function GCPPermissionsApp() {
+function GCPPermissionsApp() {
+  const { permission: permissionFromUrl } = useParams();
+  const navigate = useNavigate();
+
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedPermission, setSelectedPermission] = useState('');
   const [showSuggestions, setShowSuggestions] = useState(false);
 
+  useEffect(() => {
+    if (permissionFromUrl) {
+      // Check if the permission from the URL is valid
+      if (gcpData.permissions.includes(permissionFromUrl)) {
+        setSelectedPermission(permissionFromUrl);
+        setSearchTerm(permissionFromUrl);
+        setShowSuggestions(false);
+      } else {
+        // Optional: handle invalid permission in URL, e.g., redirect or show error
+        navigate('/');
+      }
+    } else {
+      // Reset when on the homepage
+      setSelectedPermission('');
+      setSearchTerm('');
+    }
+  }, [permissionFromUrl, navigate]);
+
   const filteredPermissions = useMemo(() => {
     if (!searchTerm) return [];
+    if (searchTerm === selectedPermission) return []; // Don't show suggestions if one is already selected
     return gcpData.permissions.filter(p => 
       p.toLowerCase().includes(searchTerm.toLowerCase())
     ).slice(0, 8);
-  }, [searchTerm]);
+  }, [searchTerm, selectedPermission]);
 
   const rolesForPermission = useMemo(() => {
     if (!selectedPermission) return [];
@@ -178,15 +201,14 @@ export default function GCPPermissionsApp() {
   const recommendedRole = rolesForPermission.length > 0 ? rolesForPermission[0] : null;
 
   const handleSelectPermission = (permission) => {
-    setSelectedPermission(permission);
-    setSearchTerm(permission);
-    setShowSuggestions(false);
+    navigate(`/gcp/permissions/${permission}`);
   };
 
   const handleSearchChange = (e) => {
     setSearchTerm(e.target.value);
     setShowSuggestions(true);
     if (!e.target.value) {
+      navigate('/');
       setSelectedPermission('');
     }
   };
@@ -380,5 +402,14 @@ export default function GCPPermissionsApp() {
         )}
       </div>
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <Routes>
+      <Route path="/gcp/permissions/:permission" element={<GCPPermissionsApp />} />
+      <Route path="/" element={<GCPPermissionsApp />} />
+    </Routes>
   );
 }
