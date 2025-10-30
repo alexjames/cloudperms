@@ -1,3 +1,15 @@
+# Key Features
+- 🔍 Autocomplete search - Shows suggestions as you type popular permissions
+- 📊 Role comparison table - Displays all roles containing the selected permission
+- 🏆 Recommended role - Highlights the best role with fewest mutating permissions
+- 🎨 Modern UI - Clean, professional design with color-coded privilege levels
+- 📱 Responsive - Works on all screen sizes
+
+How it's sorted:
+- Fewest mutating (write) permissions first
+- Fewest total permissions as tiebreaker
+- Visual badges for privilege levels (Read Only → High Privilege)
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
