@@ -4,47 +4,47 @@
     background: linear-gradient(to bottom right, #fffbeb, #fef3c7);
   }
   
-  .content-wrapper {
+  .aws-app-container .content-wrapper {
     max-width: 72rem;
     margin: 0 auto;
     padding: 3rem 1rem;
   }
   
   /* Header */
-  .header {
+  .aws-app-container .header {
     text-align: center;
     margin-bottom: 3rem;
   }
   
-  .header-title {
+  .aws-app-container .header-title {
     display: flex;
     align-items: center;
     justify-content: center;
     margin-bottom: 1rem;
   }
   
-  .header-icon {
+  .aws-app-container .header-icon {
     width: 3rem;
     height: 3rem;
     color: #f97316;
     margin-right: 0.75rem;
   }
   
-  .header h1 {
+  .aws-app-container .header h1 {
     font-size: 2.25rem;
     font-weight: bold;
     color: #111827;
     margin: 0;
   }
   
-  .header-subtitle {
+  .aws-app-container .header-subtitle {
     color: #4b5563;
     font-size: 1.125rem;
     margin: 0;
   }
   
   /* Search Container */
-  .search-container {
+  .aws-app-container .search-container {
     background: white;
     border-radius: 0.5rem;
     box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
@@ -52,15 +52,15 @@
     margin-bottom: 2rem;
   }
   
-  .search-wrapper {
+  .aws-app-container .search-wrapper {
     position: relative;
   }
   
-  .search-input-wrapper {
+  .aws-app-container .search-input-wrapper {
     position: relative;
   }
   
-  .search-icon {
+  .aws-app-container .search-icon {
     position: absolute;
     left: 1rem;
     top: 50%;
@@ -70,7 +70,7 @@
     height: 1.25rem;
   }
   
-  .search-input {
+  .aws-app-container .search-input {
     width: 93%;
     padding: 1rem 1rem 1rem 3rem;
     font-size: 1.125rem;
@@ -80,12 +80,12 @@
     transition: border-color 0.2s;
   }
   
-  .search-input:focus {
+  .aws-app-container .search-input:focus {
     border-color: #f97316;
   }
   
   /* Autocomplete Suggestions */
-  .suggestions-dropdown {
+  .aws-app-container .suggestions-dropdown {
     position: absolute;
     z-index: 10;
     width: 100%;
@@ -98,7 +98,7 @@
     overflow-y: auto;
   }
   
-  .suggestion-item {
+  .aws-app-container .suggestion-item {
     width: 100%;
     text-align: left;
     padding: 0.75rem 1rem;
@@ -109,41 +109,41 @@
     transition: background-color 0.2s;
   }
   
-  .suggestion-item:last-child {
+  .aws-app-container .suggestion-item:last-child {
     border-bottom: none;
   }
   
-  .suggestion-item:hover {
+  .aws-app-container .suggestion-item:hover {
     background-color: #fff7ed;
   }
   
-  .suggestion-text {
+  .aws-app-container .suggestion-text {
     color: #1f2937;
     font-family: 'Courier New', monospace;
     font-size: 0.875rem;
   }
   
   /* Results Container */
-  .results-container {
+  .aws-app-container .results-container {
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
   }
   
   /* Recommended Role Card */
-  .recommended-role-card {
+  .aws-app-container .recommended-role-card {
     background: linear-gradient(to right, #f0fdf4, #d1fae5);
     border: 2px solid #86efac;
     border-radius: 0.5rem;
     padding: 1.5rem;
   }
   
-  .recommended-role-content {
+  .aws-app-container .recommended-role-content {
     display: flex;
     align-items: flex-start;
   }
   
-  .recommended-icon {
+  .aws-app-container .recommended-icon {
     width: 1.5rem;
     height: 1.5rem;
     color: #16a34a;
@@ -152,46 +152,46 @@
     flex-shrink: 0;
   }
   
-  .recommended-details {
+  .aws-app-container .recommended-details {
     flex: 1;
   }
   
-  .recommended-title {
+  .aws-app-container .recommended-title {
     font-size: 1.125rem;
     font-weight: 600;
     color: #111827;
     margin: 0 0 0.5rem 0;
   }
   
-  .recommended-role-info {
+  .aws-app-container .recommended-role-info {
     background: white;
     border-radius: 0.5rem;
     padding: 1rem;
     box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   }
   
-  .role-header {
+  .aws-app-container .role-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
     margin-bottom: 0.5rem;
   }
   
-  .role-name {
+  .aws-app-container .role-name {
     font-family: 'Courier New', monospace;
     font-size: 0.875rem;
     color: #4b5563;
     margin: 0 0 0.25rem 0;
   }
   
-  .role-title {
+  .aws-app-container .role-title {
     font-weight: 600;
     color: #111827;
     font-size: 1.125rem;
     margin: 0;
   }
   
-  .role-stats {
+  .aws-app-container .role-stats {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 1rem;
@@ -199,18 +199,18 @@
     font-size: 0.875rem;
   }
   
-  .stat-label {
+  .aws-app-container .stat-label {
     color: #4b5563;
     margin: 0 0 0.25rem 0;
   }
   
-  .stat-value {
+  .aws-app-container .stat-value {
     font-weight: 600;
     color: #111827;
     margin: 0;
   }
   
-  .recommended-note {
+  .aws-app-container .recommended-note {
     display: flex;
     align-items: center;
     font-size: 0.875rem;
@@ -218,93 +218,93 @@
     margin-top: 0.75rem;
   }
   
-  .info-icon {
+  .aws-app-container .info-icon {
     width: 1rem;
     height: 1rem;
     margin-right: 0.25rem;
   }
   
   /* Badges */
-  .badge {
+  .aws-app-container .badge {
     padding: 0.25rem 0.5rem;
     border-radius: 9999px;
     font-size: 0.75rem;
     font-weight: 500;
   }
   
-  .badge-read-only {
+  .aws-app-container .badge-read-only {
     background-color: #dcfce7;
     color: #166534;
   }
   
-  .badge-limited-write {
+  .aws-app-container .badge-limited-write {
     background-color: #dbeafe;
     color: #1e40af;
   }
   
-  .badge-moderate {
+  .aws-app-container .badge-moderate {
     background-color: #fef3c7;
     color: #92400e;
   }
   
-  .badge-elevated {
+  .aws-app-container .badge-elevated {
     background-color: #fed7aa;
     color: #9a3412;
   }
   
-  .badge-high-privilege {
+  .aws-app-container .badge-high-privilege {
     background-color: #fee2e2;
     color: #991b1b;
   }
   
   /* Table Container */
-  .table-container {
+  .aws-app-container .table-container {
     background: white;
     border-radius: 0.5rem;
     box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
     overflow: hidden;
   }
   
-  .table-header {
+  .aws-app-container .table-header {
     padding: 1rem 1.5rem;
     background-color: #f9fafb;
     border-bottom: 1px solid #e5e7eb;
   }
   
-  .table-title {
+  .aws-app-container .table-title {
     font-size: 1.125rem;
     font-weight: 600;
     color: #111827;
     margin: 0 0 0.25rem 0;
   }
   
-  .permission-highlight {
+  .aws-app-container .permission-highlight {
     font-family: 'Courier New', monospace;
     color: #f97316;
   }
   
-  .table-subtitle {
+  .aws-app-container .table-subtitle {
     font-size: 0.875rem;
     color: #4b5563;
     margin: 0;
   }
   
-  .table-wrapper {
+  .aws-app-container .table-wrapper {
     overflow-x: auto;
   }
   
   /* Table Styles */
-  .roles-table {
+  .aws-app-container .roles-table {
     width: 100%;
     border-collapse: collapse;
   }
   
-  .roles-table thead {
+  .aws-app-container .roles-table thead {
     background-color: #f9fafb;
     border-bottom: 1px solid #e5e7eb;
   }
   
-  .roles-table th {
+  .aws-app-container .roles-table th {
     padding: 0.75rem 1.5rem;
     text-align: left;
     font-size: 0.75rem;
@@ -314,41 +314,41 @@
     letter-spacing: 0.05em;
   }
   
-  .roles-table th.text-center {
+  .aws-app-container .roles-table th.text-center {
     text-align: center;
   }
   
-  .roles-table tbody {
+  .aws-app-container .roles-table tbody {
     border-top: 1px solid #e5e7eb;
   }
   
-  .roles-table tbody tr {
+  .aws-app-container .roles-table tbody tr {
     border-bottom: 1px solid #e5e7eb;
     transition: background-color 0.2s;
   }
   
-  .roles-table tbody tr:hover {
+  .aws-app-container .roles-table tbody tr:hover {
     background-color: #f9fafb;
   }
   
-  .roles-table tbody tr.row-recommended {
+  .aws-app-container .roles-table tbody tr.row-recommended {
     background-color: #f0fdf4;
   }
   
-  .roles-table td {
+  .aws-app-container .roles-table td {
     padding: 1rem 1.5rem;
   }
   
-  .roles-table td.text-center {
+  .aws-app-container .roles-table td.text-center {
     text-align: center;
   }
   
-  .role-cell {
+  .aws-app-container .role-cell {
     display: flex;
     align-items: center;
   }
   
-  .check-icon {
+  .aws-app-container .check-icon {
     width: 1rem;
     height: 1rem;
     color: #16a34a;
@@ -356,24 +356,24 @@
     flex-shrink: 0;
   }
   
-  .mutating-count {
+  .aws-app-container .mutating-count {
     font-weight: 600;
   }
   
-  .mutating-count.mutating-zero {
+  .aws-app-container .mutating-count.mutating-zero {
     color: #16a34a;
   }
   
-  .mutating-count.mutating-low {
+  .aws-app-container .mutating-count.mutating-low {
     color: #ca8a04;
   }
   
-  .mutating-count.mutating-high {
+  .aws-app-container .mutating-count.mutating-high {
     color: #dc2626;
   }
   
   /* Empty State */
-  .empty-state {
+  .aws-app-container .empty-state {
     background: white;
     border-radius: 0.5rem;
     box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
@@ -381,34 +381,34 @@
     text-align: center;
   }
   
-  .empty-icon {
+  .aws-app-container .empty-icon {
     width: 4rem;
     height: 4rem;
     color: #9ca3af;
     margin: 0 auto 1rem;
   }
   
-  .empty-title {
+  .aws-app-container .empty-title {
     font-size: 1.25rem;
     font-weight: 600;
     color: #111827;
     margin: 0 0 0.5rem 0;
   }
   
-  .empty-text {
+  .aws-app-container .empty-text {
     color: #4b5563;
     margin: 0 0 1rem 0;
   }
   
   /* Quick Search */
-  .quick-search {
+  .aws-app-container .quick-search {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 0.5rem;
   }
   
-  .quick-search-btn {
+  .aws-app-container .quick-search-btn {
     padding: 0.25rem 0.75rem;
     background-color: #ffedd5;
     color: #9a3412;
@@ -420,40 +420,40 @@
     transition: background-color 0.2s;
   }
   
-  .quick-search-btn:hover {
+  .aws-app-container .quick-search-btn:hover {
     background-color: #fed7aa;
   }
   
   /* Responsive Design */
   @media (max-width: 768px) {
-    .content-wrapper {
+    .aws-app-container .content-wrapper {
       padding: 1.5rem 1rem;
     }
   
-    .header h1 {
+    .aws-app-container .header h1 {
       font-size: 1.875rem;
     }
   
-    .header-icon {
+    .aws-app-container .header-icon {
       width: 2.5rem;
       height: 2.5rem;
     }
   
-    .search-container {
+    .aws-app-container .search-container {
       padding: 1.5rem;
     }
   
-    .table-header {
+    .aws-app-container .table-header {
       padding: 1rem;
     }
   
-    .roles-table th,
-    .roles-table td {
+    .aws-app-container .roles-table th,
+    .aws-app-container .roles-table td {
       padding: 0.75rem 1rem;
       font-size: 0.875rem;
     }
   
-    .role-stats {
+    .aws-app-container .role-stats {
       grid-template-columns: 1fr;
     }
   }
