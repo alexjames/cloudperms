@@ -124,7 +124,7 @@ export default function GCPPermissionsApp() {
                 value={searchTerm}
                 onChange={handleSearchChange}
                 onFocus={() => setShowSuggestions(true)}
-                placeholder="Search for a GCP permission (e.g., compute.instances.get)"
+                placeholder="Search for a GCP permission (e.g., compute.instances.get) or role name"
                 className="search-input"
               />
             </div>
