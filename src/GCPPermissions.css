@@ -104,6 +104,7 @@
   padding: 0.75rem 1rem;
   border: none;
   background: none;
+  display: flex;
   cursor: pointer;
   border-bottom: 1px solid #f3f4f6;
   transition: background-color 0.2s;
@@ -121,6 +122,17 @@
   color: #1f2937;
   font-family: 'Courier New', monospace;
   font-size: 0.875rem;
+}
+.gcp-app-container .suggestion-icon {
+  margin-right: 0.5rem;
+  color: #6b7280;
+  flex-shrink: 0;
+}
+
+.gcp-app-container .suggestion-title {
+  display: block;
+  font-size: 0.75rem;
+  color: #6b7280;
 }
 
 /* Results Container */
@@ -182,6 +194,15 @@
   font-size: 0.875rem;
   color: #4b5563;
   margin: 0 0 0.25rem 0;
+}
+
+.gcp-app-container .role-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.gcp-app-container .role-link:hover .role-title {
+  text-decoration: underline;
 }
 
 .gcp-app-container .role-title {

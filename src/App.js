@@ -3,6 +3,7 @@ import { Routes, Route, NavLink, Navigate } from 'react-router-dom';
 import { Cloud, Server } from 'lucide-react';
 import './App.css';
 import GCPPermissionsApp from './GCPPermissionsApp';
+import GCPRoleDetails from './GCPRoleDetails';
 import AWSPermissionsApp from './AWSPermissionsApp';
 
 
@@ -20,6 +21,7 @@ export default function App() {
       <Routes>
         <Route path="/gcp" element={<GCPPermissionsApp />} />
         <Route path="/gcp/permissions/:permission" element={<GCPPermissionsApp />} />
+        <Route path="/gcp/roles/*" element={<GCPRoleDetails />} />
         <Route path="/aws" element={<AWSPermissionsApp />} />
         <Route path="/aws/permissions/:permission" element={<AWSPermissionsApp />} />
         <Route path="/" element={<Navigate to="/gcp" replace />} />

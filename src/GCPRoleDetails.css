@@ -1,0 +1,132 @@
+.gcp-role-details-container {
+    min-height: 100vh;
+    background: linear-gradient(to bottom right, #f3e8ff, #e9d5ff);
+}
+
+.gcp-role-details-container .content-wrapper {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 3rem 1rem;
+}
+
+.gcp-role-details-container .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #4f46e5;
+    text-decoration: none;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+}
+
+.gcp-role-details-container .back-link:hover {
+    text-decoration: underline;
+}
+
+.gcp-role-details-container .header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.gcp-role-details-container .header-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.gcp-role-details-container .header-icon {
+    width: 3rem;
+    height: 3rem;
+    color: #4f46e5;
+}
+
+.gcp-role-details-container .header h1 {
+    font-size: 2.25rem;
+    font-weight: bold;
+    color: #111827;
+    margin: 0;
+    text-align: left;
+}
+
+.gcp-role-details-container .role-name-details {
+    font-family: 'Courier New', monospace;
+    font-size: 1rem;
+    color: #6b7280;
+    margin: 0;
+    text-align: left;
+}
+
+.gcp-role-details-container .header-subtitle {
+    color: #4b5563;
+    font-size: 1.125rem;
+    margin: 0;
+}
+
+.gcp-role-details-container .search-input-wrapper-small {
+    position: relative;
+    width: 300px;
+}
+
+.gcp-role-details-container .search-icon-small {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9ca3af;
+    width: 1rem;
+    height: 1rem;
+}
+
+.gcp-role-details-container .search-input-small {
+    width: calc(100% - 2.5rem);
+    padding: 0.5rem 0.5rem 0.5rem 2rem;
+    font-size: 0.875rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.375rem;
+}
+
+.gcp-role-details-container .permissions-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.gcp-role-details-container .permissions-table th {
+    text-align: left;
+    background-color: #f9fafb;
+}
+
+.gcp-role-details-container .permissions-table .permission-link {
+    font-family: 'Courier New', monospace;
+    color: #4f46e5;
+    text-decoration: none;
+}
+
+.gcp-role-details-container .permissions-table .permission-link:hover {
+    text-decoration: underline;
+}
+
+.gcp-role-details-container .pagination-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem;
+    border-top: 1px solid #e5e7eb;
+}
+
+.gcp-role-details-container .pagination-controls button {
+    background: none;
+    border: 1px solid #d1d5db;
+    border-radius: 0.25rem;
+    padding: 0.25rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+.gcp-role-details-container .pagination-controls button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

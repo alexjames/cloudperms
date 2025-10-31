@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { Search, Shield, AlertCircle, CheckCircle2, Info } from 'lucide-react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { Search, Shield, AlertCircle, CheckCircle2, Info, Briefcase } from 'lucide-react';
+import { useParams, useNavigate, Link } from 'react-router-dom';
 import './GCPPermissions.css';
 import { gcpData } from './gcpData';
 
@@ -27,12 +27,25 @@ export default function GCPPermissionsApp() {
     }
   }, [permissionFromUrl, navigate]);
 
-  const filteredPermissions = useMemo(() => {
+  const filteredItems = useMemo(() => {
     if (!searchTerm) return [];
-    if (searchTerm === selectedPermission) return [];
-    return gcpData.permissions.filter(p => 
-      p.toLowerCase().includes(searchTerm.toLowerCase())
-    ).slice(0, 8);
+    if (searchTerm === selectedPermission) return []; // Don't show suggestions if a permission is already selected
+
+    const lowerSearchTerm = searchTerm.toLowerCase();
+
+    const filteredPerms = gcpData.permissions
+      .filter(p => p.toLowerCase().includes(lowerSearchTerm))
+      .map(p => ({ type: 'permission', value: p }));
+
+    const filteredRoles = gcpData.roles
+      .filter(r => 
+        r.name.toLowerCase().includes(lowerSearchTerm) || 
+        r.title.toLowerCase().includes(lowerSearchTerm)
+      )
+      .map(r => ({ type: 'role', value: r.name, title: r.title }));
+
+    // Prioritize permissions, then roles
+    return [...filteredPerms, ...filteredRoles].slice(0, 8);
   }, [searchTerm, selectedPermission]);
 
   const rolesForPermission = useMemo(() => {
@@ -56,6 +69,10 @@ export default function GCPPermissionsApp() {
 
   const handleSelectPermission = (permission) => {
     navigate(`/gcp/permissions/${permission}`);
+  };
+
+  const handleSelectRole = (roleName) => {
+    navigate(`/gcp/roles/${roleName}`);
   };
 
   const handleSearchChange = (e) => {
@@ -113,15 +130,23 @@ export default function GCPPermissionsApp() {
             </div>
 
             {/* Autocomplete Suggestions */}
-            {showSuggestions && filteredPermissions.length > 0 && (
+            {showSuggestions && filteredItems.length > 0 && (
               <div className="suggestions-dropdown">
-                {filteredPermissions.map((permission) => (
+                {filteredItems.map((item) => (
                   <button
-                    key={permission}
-                    onClick={() => handleSelectPermission(permission)}
+                    key={`${item.type}-${item.value}`}
+                    onClick={() => item.type === 'permission' ? handleSelectPermission(item.value) : handleSelectRole(item.value)}
                     className="suggestion-item"
                   >
-                    <span className="suggestion-text">{permission}</span>
+                    {item.type === 'permission' ? (
+                      <Search size={14} className="suggestion-icon" />
+                    ) : (
+                      <Briefcase size={14} className="suggestion-icon" />
+                    )}
+                    <div>
+                      <span className="suggestion-text">{item.value}</span>
+                      {item.title && <span className="suggestion-title">{item.title}</span>}
+                    </div>
                   </button>
                 ))}
               </div>
@@ -195,8 +220,10 @@ export default function GCPPermissionsApp() {
                           <div className="role-cell">
                             {index === 0 && <CheckCircle2 className="check-icon" />}
                             <div>
-                              <p className="role-name">{role.name}</p>
-                              <p className="role-title">{role.title}</p>
+                              <Link to={`/gcp/roles/${role.name}`} className="role-link">
+                                <p className="role-name">{role.name}</p>
+                                <p className="role-title">{role.title}</p>
+                              </Link>
                             </div>
                           </div>
                         </td>
